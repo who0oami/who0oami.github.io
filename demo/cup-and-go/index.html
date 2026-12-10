@@ -18,6 +18,10 @@ body.embed .intro{display:none}
 body.embed .wrapper{padding:12px 8px 22px;gap:0}
 body.embed .phone-wrap{width:min(100%,404px)}
 body.embed .phone{height:730px;border-width:7px;border-radius:36px;box-shadow:0 10px 36px #191f2820}
+body.embed.compact .wrapper{padding:0}
+body.embed.compact .phone-wrap{width:100%;max-width:none}
+body.embed.compact .phone{height:100vh;height:100dvh;border:0;border-radius:0;box-shadow:none}
+body.embed.compact .previewlabel{display:none}
 </style>
 <style id="cart-persistence-style">
 .menu-card{position:relative}.menu-detail{display:block;width:100%;text-align:left;border:0;padding:0;background:#fff;color:inherit;font:inherit;cursor:pointer}.menu-detail .tile-foot{padding-right:32px;min-height:27px}.quick-add{position:absolute;right:12px;bottom:12px;border:0;cursor:pointer;font:inherit;font-size:21px;line-height:1}.quick-add:focus-visible{outline:2px solid var(--green);outline-offset:2px}.storage-notice{padding:10px 16px;color:#984b34;font-size:12px;background:#fff0ec;line-height:1.5}.menu-detail:focus-visible{outline:2px solid var(--green);outline-offset:-3px}
@@ -26,7 +30,11 @@ body.embed .phone{height:730px;border-width:7px;border-radius:36px;box-shadow:0 
 .screen{min-height:0}.bottom button{flex:1;min-width:0;padding:8px 2px;white-space:nowrap}.success-notice{font-size:12px;line-height:1.6;color:var(--deep);background:var(--mint);padding:12px;border-radius:12px;margin:0 0 16px}.review-note{font-size:12px;line-height:1.7;color:var(--sub)}.secondary-action{width:100%;border:1px solid var(--line);border-radius:14px;background:white;padding:14px;margin-top:16px;color:var(--deep);cursor:pointer;font:inherit;font-size:12px;font-weight:700}.order-card{margin:12px 0}.order-label{font-size:9px;background:var(--mint);padding:6px 8px;border-radius:8px;color:var(--deep);font-weight:800}.order-meta{font-size:10px;color:var(--sub);line-height:1.6}.compact-empty{padding:30px 12px}
 </style>
 </head>
-<body><script>if(new URLSearchParams(location.search).get('embed')==='1')document.body.classList.add('embed');</script>
+<body><script>const previewParams=new URLSearchParams(location.search);
+if(previewParams.get('embed')==='1'){
+  document.body.classList.add('embed');
+  if(previewParams.get('layout')==='compact')document.body.classList.add('compact');
+}</script>
 <div class="wrapper">
   <aside class="intro"><span class="label">CUP &amp; GO · UI WALKTHROUGH</span><h1>작은 카페 앱의<br>주문하는 흐름.</h1><p>React Native 소스의 메뉴 데이터·색상·화면 구성을 웹에서 재현했습니다. 카드를 누르거나 장바구니 수량을 조절해 보세요.</p><div class="tips"><strong>미리보기 사용법</strong><br>① 메뉴 카드 선택 → 상세<br>② 수량 선택 → 장바구니<br>③ 담은 메뉴 수정 또는 삭제<br>④ 새로고침 후 장바구니 확인<br>⑤ 주문 확인 → 확정 → 주문 내역 조회<br><br>브라우저 시연용 화면입니다. 장바구니와 데모 주문 내역은 브라우저 localStorage에 저장됩니다. 실제 주문·결제·서버 DB는 사용하지 않습니다.</div></aside>
   <section class="phone-wrap" aria-label="Cup and Go 화면 미리보기"><div class="phone"><div class="status"><span>9:41</span><span>●●●  ▰</span></div><main id="screen" class="screen"></main><div id="action-area"></div><nav id="bottom" class="bottom" aria-label="화면 전환"></nav></div><p class="previewlabel">UI 시뮬레이션 · 실제 iOS/Android 실행 캡처가 아닙니다</p></section>
