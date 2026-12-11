@@ -21,11 +21,11 @@
 .reader-project .cup-flow { grid-template-columns: minmax(0, 1fr); gap: 24px; padding: 24px; }
 .reader-project .cup-flow h2 { margin: 0; font-size: 26px; line-height: 1.38; letter-spacing: -.045em; }
 .reader-project .cup-version { font-size: 12px; }
-.reader-project .cup-steps { display: block; padding-left: 1.6em; list-style-position: outside; }
-.reader-project .cup-steps li { margin-top: 14px; }
+.reader-project .cup-steps { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; padding-left: 1.6em; list-style-position: outside; }
+.reader-project .cup-steps li { margin: 0; }
 .reader-project .cup-steps strong { display: block; }
 .reader-project .cup-steps span { position: static; display: block; width: auto; height: auto; overflow: visible; clip-path: none; font-size: 14px; }
-.reader-project .cup-film { width: min(100%, 260px); }
+.reader-project .cup-film { width: 100%; margin: 0; }
 .reader-project .cup-film figcaption { font-size: 12px; }
 @media (max-width: 480px) {
   .reader-project .cup-flow { padding: 18px; }
