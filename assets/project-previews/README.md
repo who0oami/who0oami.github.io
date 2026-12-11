@@ -8,3 +8,5 @@ The homepage uses CSS device frames in `../project-previews.css`, linked to each
 - Flow is a CSS mockup based on the archived SwiftUI `ParkingStatusView` in `Thejoeun_PlayGround/archive/team-practice/ttukseom/swift/hangangpark/hangangpark/View/`. It is explicitly labeled as a mockup. Counts use `—` instead of historical or invented live data.
 
 All four previews are named links. Decorative screen contents are hidden from assistive technology, while captions distinguish screenshots from reconstructed views. Images load lazily, and hover motion respects reduced-motion preferences.
+
+The shared `journey-reader.js` opens each project's matching `.p-case` from `projects.html` in the homepage dialog. Keep detailed explanations in that source page; the reader reuses them rather than maintaining another copy. `project-reader.css` adapts their headings, visuals and Cup & Go video to the reading layout. Previous/next links show one project at a time; closing restores the original link's focus and removes media. Ordinary links remain as the no-JavaScript, modified-click and fetch-error fallback.

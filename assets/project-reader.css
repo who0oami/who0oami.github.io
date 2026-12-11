@@ -1,0 +1,34 @@
+/* Project details share the journey reader, with a single readable case study at a time. */
+.reader-project .project-reading { border: 0; padding: 0; }
+.reader-project .project-reading > h1 { margin: 8px 0 12px; }
+.reader-project .p-kicker { margin: 0 0 8px; font-size: 11px; letter-spacing: .06em; }
+.reader-project .project-reading-lead { font-size: 17px; line-height: 1.65; color: var(--muted); }
+.reader-project .p-stack { font-size: 12px; line-height: 1.7; margin-bottom: 22px; }
+.reader-project .p-metric { margin: 20px 0 8px; font-size: 20px; }
+.reader-project .project-reading-visual { margin: 24px 0 32px; }
+.reader-project .project-reading-visual .preview-stage { height: 350px; }
+.reader-project .device-laptop, .reader-project .device-workspace { max-width: 350px; }
+.reader-project .project-reading-visual figcaption { margin-top: 8px; color: var(--muted); font-size: 12px; }
+/* Preserve the original device image proportions inside the reader's generic image styles. */
+.reader-project .phone-screen > img { width: 100%; border-radius: 0; }
+.reader-project .p-case-grid { display: block; margin: 26px 0; }
+.reader-project .p-case-grid > section { padding: 20px 0; border-top: 1px solid var(--line); }
+.reader-project .p-case-grid h2 { font-size: 18px; letter-spacing: -.035em; margin: 0 0 10px; }
+.reader-project .p-case-grid p { margin: 0 0 10px; font-size: 15px; line-height: 1.85; }
+.reader-project .work-visual { width: 100%; }
+.reader-project .p-links { gap: 10px 18px; margin-top: 24px; }
+.reader-project .p-links a { overflow-wrap: anywhere; }
+.reader-project .cup-flow { grid-template-columns: minmax(0, 1fr); gap: 24px; padding: 24px; }
+.reader-project .cup-flow h2 { margin: 0; font-size: 26px; line-height: 1.38; letter-spacing: -.045em; }
+.reader-project .cup-version { font-size: 12px; }
+.reader-project .cup-steps { display: block; padding-left: 1.6em; list-style-position: outside; }
+.reader-project .cup-steps li { margin-top: 14px; }
+.reader-project .cup-steps strong { display: block; }
+.reader-project .cup-steps span { position: static; display: block; width: auto; height: auto; overflow: visible; clip-path: none; font-size: 14px; }
+.reader-project .cup-film { width: min(100%, 260px); }
+.reader-project .cup-film figcaption { font-size: 12px; }
+@media (max-width: 480px) {
+  .reader-project .cup-flow { padding: 18px; }
+  .reader-project .cup-flow h2 { font-size: 23px; }
+  .reader-project .project-reading-visual .preview-stage { height: 330px; padding: 20px; }
+}
