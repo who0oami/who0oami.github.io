@@ -54,14 +54,14 @@
 
     const preview = document.querySelector(`.project-preview[href="/projects.html#${id}"]`);
     const summary = preview?.closest('.story-project')?.querySelector('.story-content h4');
-    if (summary) {
+    if (summary && !article.querySelector('.case-lead')) {
       const lead = document.createElement('p');
       lead.className = 'project-reading-lead';
       lead.textContent = summary.textContent;
       h1.after(lead);
     }
-    // Cup & Go already has a playable screen. Other projects reuse their homepage visual.
-    if (id !== 'cup' && preview) {
+    // Keep authored figures in reading order and reuse a preview only where one is missing.
+    if (id !== 'cup' && preview && !article.querySelector('.case-figure')) {
       const figure = preview.querySelector('figure').cloneNode(true);
       figure.classList.add('project-reading-visual');
       figure.querySelector('figcaption > span:last-child')?.remove();

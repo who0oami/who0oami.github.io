@@ -1,7 +1,41 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="유지현의 FDE 지향 엔지니어링 포트폴리오"><title>Projects | Who Am I?</title><link rel="stylesheet" href="/portfolio.css?v=3"><link rel="stylesheet" href="/assets/cup-go-flow.css?v=63"></head><body><header class="p-nav"><a class="p-brand" href="/">Jihyeon Yoo<span> / 유지현</span></a><nav aria-label="주 메뉴"><a href="/#work">Projects</a><a href="/#journey">Journey</a><a href="/#working">How I work</a><a href="/blog.html">Blog</a><a class="nav-resume" href="/resume.html">Resume ↗</a></nav></header><main class="p-shell"><section class="p-title"><p class="p-kicker">SELECTED WORK / 2026</p><h1>Projects.</h1><p>기술 선택의 이유, 직접 수행한 역할, 검증 결과와 한계를 기록합니다.</p></section><article class="p-case" id="gongnong"><div class="work-visual" style="max-width:340px;margin-bottom:20px"><svg viewBox="0 0 320 180" role="img" aria-label="방향 오차 개선 전후 그래프"><text x="20" y="23" class="v-label">HAND DIRECTION ERROR</text><text x="20" y="57" class="v-label">Before</text><rect x="20" y="66" width="235" height="14" rx="2" fill="#aab5c4"/><text x="270" y="78" class="v-value">29.13°</text><text x="20" y="109" class="v-label">After</text><rect x="20" y="118" width="167" height="14" rx="2" fill="#234cbd"/><text x="202" y="130" class="v-value">20.69°</text><text x="20" y="163" class="v-label">동일 평가 지표 기준</text></svg></div><p class="p-kicker">01 / TEAM · AI SERVICE</p><h2>공농 / KSL-TUBE</h2><p class="p-metric">29.13° → 20.69°</p><p class="p-stack">Python · FastAPI · LLM · KNN · FFmpeg</p><div class="p-case-grid"><section><h3>문제</h3><p>자막만으로 충분한 정보를 얻기 어려운 수어 사용자를 위해 영상 내용을 수어 아바타로 전달하고자 했습니다.</p></section><section><h3>접근 및 기여</h3><p>LLM의 Gloss 출력을 방향·숫자·부정 표현 등으로 검증하고 재생성하는 흐름을 개선했습니다. 초기 KNN 보정의 실패를 분석해 방향 검증을 추가하고 자음 아바타 18종을 제작했습니다.</p></section><section><h3>결과</h3><p>방향 평균 오차 약 29% 감소, 검증 테스트 54개 통과. 기존 기술 기록에는 영상 렌더링 33분에서 8분 27초로 단축한 과정도 남겼습니다.</p></section><section><h3>한계 및 다음 단계</h3><p>수어 사용자의 추가 평가와 다양한 입력에 대한 검증이 필요합니다.</p></section></div><div class="p-links"><a href="https://github.com/who0oami/Gongnong">Repository ↗</a> <a href="https://ksl-tube-frontend.vercel.app">Demo ↗</a> <a href="/posts/knn-hand-correction.html">보정 기록 ↗</a> <a href="/posts/render-ffmpeg.html">렌더링 기록 ↗</a></div></article><article class="p-case" id="cup">
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="유지현의 FDE 지향 엔지니어링 포트폴리오"><title>Projects | Who Am I?</title><link rel="stylesheet" href="/portfolio.css?v=10"><link rel="stylesheet" href="/assets/cup-go-flow.css?v=63"><link rel="stylesheet" href="/assets/project-stories.css?v=1"></head><body><header class="p-nav"><a class="p-brand" href="/">Jihyeon Yoo<span> / 유지현</span></a><nav aria-label="주 메뉴"><a href="/#work">Projects</a><a href="/#journey">Journey</a><a href="/#working">How I work</a><a href="/blog.html">Blog</a><a class="nav-resume" href="/resume.html">Resume ↗</a></nav></header><main class="p-shell"><section class="p-title"><p class="p-kicker">SELECTED WORK / 2026</p><h1>Projects.</h1><p>각 프로젝트에서 마주친 문제와 제가 맡은 일, 직접 확인한 결과를 기록했습니다.</p><nav class="case-index" aria-label="프로젝트 바로가기"><a href="#gongnong">공농</a><a href="#cup">Cup &amp; Go</a><a href="#outreach">고객 유치 업무 개선</a><a href="#flow">뚝섬 주차 예측</a></nav></section><article class="p-case case-story" id="gongnong">
+  <p class="p-kicker">2026.08–09 · 4인 팀 프로젝트</p>
+  <h2>공농 · KSL-TUBE</h2>
+  <p class="case-lead">자막을 읽어도 말하는 사람의 의도까지 알기 어렵다는 이야기를 듣고, 원본 영상 옆에서 한국수어 아바타를 함께 볼 수 있는 플레이어를 만들었습니다.</p>
+  <div class="case-outcome">
+    <span>자음 18개 클립의 손가락 방향 평균 오차</span>
+    <strong>29.13° → 20.69°</strong>
+    <small>단순 KNN 보정과 방향 검증을 추가한 보정을 같은 클립에서 비교했습니다.</small>
+  </div>
+  <p class="case-role"><b>내 역할</b> 서비스 기획 · 3D 손동작 보정과 자음 제작 · 언어 모델 실험 · 배포</p>
+  <div class="case-body">
+    <section>
+      <h3>자막은 있었지만, 왜 그렇게 말하는지는 놓쳤습니다</h3>
+      <p>팀 설문에서 응답자의 73%가 자막만으로 표정과 맥락을 이해하기 어렵다고 답했습니다. 인터뷰에서는 보고 싶은 영상도 수어가 없으면 포기한다는 이야기가 나왔습니다. 그래서 사용자가 보고 싶은 유튜브 링크를 직접 넣으면, 같은 장면을 원본과 수어로 함께 볼 수 있게 했습니다.</p>
+    </section>
+    <section>
+      <h3>문장을 바꿀 때 숫자와 부정 표현을 지켰습니다</h3>
+      <p>팀은 자막을 문장별로 나누고, 한국어를 수어 동작을 가리키는 단어 목록(Gloss)으로 바꾼 뒤 보유한 아바타 영상과 연결했습니다. 이때 문장에서 ‘안’이나 숫자 하나만 빠져도 동작은 재생되지만 뜻이 달라집니다.</p>
+      <p>저는 로컬 언어 모델(Qwen)의 출력과 원문을 대조해 이런 누락을 검사했습니다. 문제가 있으면 해당 문장만 다시 생성하고, 검사를 통과하지 못하면 원문 자막을 남겼습니다. mT5도 학습했지만 새 문장에서 빈 결과가 나와, 배포에는 Gemini를 쓰고 두 모델은 비교 실험에 활용했습니다.</p>
+    </section>
+    <section>
+      <h3>비슷해 보이는 손을 골랐더니, 방향은 더 틀어졌습니다</h3>
+      <p>영상에서 추출한 손 좌표를 아바타에 옮기면 검지가 지나치게 꺾이거나 새끼손가락이 펴졌습니다. 기준 데이터에서 가장 비슷한 손 자세를 찾는 KNN을 적용했더니, 평균 방향 오차가 원래의 27.98°에서 29.13°로 오히려 커졌습니다.</p>
+      <figure class="case-figure hand-figure"><img src="/assets/case-study/gongnong-hand-poses.webp" width="661" height="584" loading="lazy" alt="같은 동작에 KNN을 적용하기 전과 후의 아바타 손가락 자세"><figcaption>팀 발표 자료의 같은 동작 비교. 손 모양은 자연스러워 보여도 손가락이 가리키는 방향은 따로 확인해야 했습니다.</figcaption></figure>
+      <p>그래서 관절마다 후보 자세와 원래 손가락 방향을 다시 비교했습니다. 오차를 키우는 교체를 제한한 뒤 평균은 <strong>20.69°</strong>로 낮아졌고, 평가한 자음 18개 모두에서 기존 두 방식보다 오차가 줄었습니다. 이 과정을 거쳐 자음 아바타 영상 18종을 제작했습니다.</p>
+    </section>
+    <section>
+      <h3>배포 후에는 영상을 기다리는 시간도 줄였습니다</h3>
+      <p>약 3분짜리 영상 한 편이 Render 무료 서버에서 완성되기까지 33분이 걸렸습니다. 처리 구간별로 시간을 재 보니 같은 수어 클립의 규격을 여러 번 읽고 다시 인코딩하고 있었습니다. 클립 정보를 재사용하고 규격이 맞는 영상은 바로 이어 붙여, 같은 시연 영상의 렌더링을 <strong>8분 27초</strong>로 줄였습니다.</p>
+      <p>자동 검증 테스트 54개를 통과했습니다. 손가락 오차와 렌더링 시간은 확인했고, 완성된 수어 영상의 의미가 사용자에게 얼마나 잘 전달되는지는 후속 평가 과제로 남았습니다.</p>
+    </section>
+  </div>
+  <div class="p-links"><a href="https://ksl-tube-frontend.vercel.app">서비스 보기 ↗</a><a href="/posts/knn-hand-correction.html">손 보정 실험 ↗</a><a href="/posts/gemini-to-local-llm.html">언어 모델 비교 ↗</a><a href="/posts/render-ffmpeg.html">렌더링 개선 ↗</a><a href="https://github.com/who0oami/Gongnong">코드 ↗</a></div>
+</article><article class="p-case" id="cup">
   <p class="p-kicker">02 / PERSONAL · MOBILE</p>
   <h2>Cup &amp; Go</h2>
   <p class="p-stack">React Native · TypeScript · Expo · SQLite · Node.js</p>
+  <p class="case-lead">결제 도중 연결이 끊겼을 때 고객이 같은 주문을 두 번 보내는 문제부터 다뤘습니다. 장바구니는 기기에 남기고 서버는 중복 요청을 한 번만 처리하도록 만든 뒤, 한 주문이 매장과 고객 화면에 어떻게 반영되는지 확인했습니다.</p>
   <section class="cup-flow" aria-labelledby="cup-flow-title">
     <div class="cup-flow-copy">
       <p class="cup-version">V6.2 · 고객 / 매장 / 보안</p>
@@ -32,4 +66,37 @@
     <section><h3>영수증 검증</h3><p>보안 관리자는 별도 인증을 거쳐 영수증의 ML-DSA 전자서명을 검증하고 감사 로그를 조회합니다.</p></section>
   </div>
   <div class="p-links"><a href="https://github.com/who0oami/Thejoeun_PlayGround/tree/d77cc7e42e8ba49823f37d0143b89a2bfa2ec9c6/projects/cup-and-go-react-native">V6.2 소스 코드 ↗</a><a href="https://github.com/who0oami/Thejoeun_PlayGround/blob/d77cc7e42e8ba49823f37d0143b89a2bfa2ec9c6/projects/cup-and-go-react-native/docs/payment-v5.md">모의 결제 설계 ↗</a><a href="https://github.com/who0oami/Thejoeun_PlayGround/blob/d77cc7e42e8ba49823f37d0143b89a2bfa2ec9c6/projects/cup-and-go-react-native/docs/security-v62.md">역할별 권한 설계 ↗</a></div>
-</article><article class="p-case" id="outreach"><div class="work-visual" style="max-width:340px;margin-bottom:20px"><svg viewBox="0 0 320 180" role="img" aria-label="제휴 업무 프로세스"><text x="20" y="23" class="v-label">BUSINESS WORKFLOW</text><g fill="white" stroke="#cad2e0"><rect x="20" y="39" width="280" height="28" rx="4"/><rect x="20" y="79" width="280" height="28" rx="4"/><rect x="20" y="119" width="280" height="28" rx="4"/></g><g class="v-value" text-anchor="middle"><text x="160" y="57">기관 탐색 · 리스트업</text><text x="160" y="97">AI 검수 · 맞춤 메일</text><text x="160" y="137">담당자 검토 · 제휴 제안</text></g><g stroke="#234cbd" fill="none"><path d="M160 67v12m-3-4 3 4 3-4"/><path d="M160 107v12m-3-4 3 4 3-4"/></g><text x="20" y="170" class="v-label">업무 개선 사례 · 본인 경험 기준</text></svg></div><p class="p-kicker">03 / BUSINESS CASE · 2025</p><h2>AI 고객 유치 업무 개선</h2><p class="p-metric">약 300명 규모 학생 유입 제휴 성사</p><p class="p-stack">AI workflow · B2B · Business operations</p><div class="p-case-grid"><section><h3>문제</h3><p>신규 매장의 일반 고객 예약이 월 4~5건 수준이었습니다.</p></section><section><h3>접근 및 기여</h3><p>외국인 관광객 대상 상품과 상세페이지를 기획하고 여행 플랫폼을 활용했습니다. AI로 학교 제휴처 탐색·검수·맞춤 이메일 작성을 개선하고 직접 최종 검토했습니다.</p><p>이후 웨딩업체와 인근 맛집 등으로 제휴 후보를 확대하고 노션에 당일 업무와 다음 계획을 기록해 공유했습니다.</p></section><section><h3>결과</h3><p>하루 약 50~150개 기관에 제휴를 제안해 약 300명 규모의 학생 방문 협의를 이끌어 냈습니다. 이후 제휴 학교를 확대해 안정적인 고객 유입 기반을 마련했습니다. 일반 고객 예약은 월 4~5건에서 일 3건 이상으로 개선되었습니다(월 20영업일 기준 60건 이상 환산).</p></section><section><h3>범위</h3><p>AI 활용 실무 개선 사례입니다. 학생 약 300명은 제휴 학교가 제안한 방문 규모이며 실제 방문 완료 인원은 아닙니다. 월 환산 예약 수치는 실제 월 누적 건수와 구분합니다.</p></section></div><div class="p-links"><a href="/journey/business.html">업무 과정과 실제 사진 보기 ↗</a><a href="/experience.html">실무 경험 ↗</a></div></article><article class="p-case" id="flow"><div class="work-visual" style="max-width:340px;margin-bottom:20px"><svg viewBox="0 0 320 180" role="img" aria-label="주차 예측 시스템 흐름"><text x="20" y="23" class="v-label">PREDICTION PIPELINE</text><g fill="white" stroke="#cad2e0"><rect x="20" y="50" width="85" height="66" rx="5"/><rect x="118" y="50" width="85" height="66" rx="5"/><rect x="216" y="50" width="85" height="66" rx="5"/></g><g class="v-value" text-anchor="middle"><text x="62" y="77">데이터</text><text x="62" y="94">수집</text><text x="160" y="77">ML</text><text x="160" y="94">예측</text><text x="258" y="77">Mobile</text><text x="258" y="94">App</text></g><path d="M105 83h13m85 0h13" stroke="#234cbd" stroke-width="2"/><text x="20" y="152" class="v-label">데이터 제약 → 대체 변수 → 서비스 연결</text></svg></div><p class="p-kicker">04 / TEAM LEAD · DATA / MOBILE</p><h2>Flow</h2><p class="p-metric">대체 데이터 탐색</p><p class="p-stack">SwiftUI · FastAPI · Machine Learning</p><div class="p-case-grid"><section><h3>문제</h3><p>목표 지점의 충분한 주차 데이터를 확보하기 어려웠습니다.</p></section><section><h3>접근 및 기여</h3><p>상관관계를 기준으로 대체 데이터를 검토하고 예측 모델과 앱을 연결했습니다. 팀장으로 역할을 조율했습니다.</p></section><section><h3>결과</h3><p>예측 모델과 모바일 앱을 구현했습니다.</p></section><section><h3>한계 및 다음 단계</h3><p>대체 데이터의 일반화 가능성과 예측 정확도를 추가로 검증해야 합니다.</p></section></div><div class="p-links"><a href="https://github.com/who0oami/Thejoeun_PlayGround">프로젝트 저장소 ↗</a></div></article><section class="p-section"><h2>Additional work</h2><p>학생 안전 관리 앱 — Flutter, Firebase, FastAPI / Dog AI Platform — 이미지 처리 및 3D 모델 생성</p></section></main><footer class="p-footer"><span>© 2026 Jihyeon Yoo</span><a href="https://github.com/who0oami">GitHub ↗</a><a href="/blog.html">기술 블로그 ↗</a></footer></body></html>
+</article><article class="p-case" id="outreach"><div class="work-visual" style="max-width:340px;margin-bottom:20px"><svg viewBox="0 0 320 180" role="img" aria-label="제휴 업무 프로세스"><text x="20" y="23" class="v-label">BUSINESS WORKFLOW</text><g fill="white" stroke="#cad2e0"><rect x="20" y="39" width="280" height="28" rx="4"/><rect x="20" y="79" width="280" height="28" rx="4"/><rect x="20" y="119" width="280" height="28" rx="4"/></g><g class="v-value" text-anchor="middle"><text x="160" y="57">기관 탐색 · 리스트업</text><text x="160" y="97">AI 검수 · 맞춤 메일</text><text x="160" y="137">담당자 검토 · 제휴 제안</text></g><g stroke="#234cbd" fill="none"><path d="M160 67v12m-3-4 3 4 3-4"/><path d="M160 107v12m-3-4 3 4 3-4"/></g><text x="20" y="170" class="v-label">업무 개선 사례 · 본인 경험 기준</text></svg></div><p class="p-kicker">03 / BUSINESS CASE · 2025</p><h2>AI 고객 유치 업무 개선</h2><p class="p-metric">학생 약 300명 규모의 방문 협의</p><p class="p-stack">AI workflow · B2B · Business operations</p><div class="p-case-grid"><section><h3>문제</h3><p>신규 매장의 일반 고객 예약이 월 4~5건 수준이었습니다.</p></section><section><h3>접근 및 기여</h3><p>외국인 관광객 대상 상품과 상세페이지를 기획하고 여행 플랫폼을 활용했습니다. AI로 학교 제휴처 탐색·검수·맞춤 이메일 작성을 개선하고 직접 최종 검토했습니다.</p><p>이후 웨딩업체와 인근 맛집 등으로 제휴 후보를 확대하고 노션에 당일 업무와 다음 계획을 기록해 공유했습니다.</p></section><section><h3>결과</h3><p>하루 약 50~150개 기관에 제휴를 제안해 약 300명 규모의 학생 방문 협의를 이끌어 냈습니다. 이후 제휴 학교를 확대해 안정적인 고객 유입 기반을 마련했습니다. 일반 고객 예약은 월 4~5건에서 일 3건 이상으로 개선되었습니다(월 20영업일 기준 60건 이상 환산).</p></section><section><h3>범위</h3><p>AI 활용 실무 개선 사례입니다. 학생 약 300명은 제휴 학교가 제안한 방문 규모이며 실제 방문 완료 인원은 아닙니다. 월 환산 예약 수치는 실제 월 누적 건수와 구분합니다.</p></section></div><div class="p-links"><a href="/journey/business.html">업무 과정과 실제 사진 보기 ↗</a><a href="/experience.html">실무 경험 ↗</a></div></article><article class="p-case case-story" id="flow">
+  <p class="p-kicker">2026.04 · 5인 팀 프로젝트 · 팀장 / 이후 개인 개발 중</p>
+  <h2>Flow · 뚝섬한강공원 주차 예측</h2>
+  <p class="case-lead">출발할 때 빈자리가 있어도 도착하면 만차일 수 있습니다. 팀에서는 방문자가 출발 전에 주차장별 현황을 비교하고, 몇 시간 뒤 상황까지 가늠할 수 있는 앱을 만들었습니다.</p>
+  <div class="case-outcome">
+    <span>대체 데이터로 만든 잔여 대수의 평균 절대 오차</span>
+    <strong>평일 39.60대 · 주말 39.46대</strong>
+    <small>팀 발표 당시 동절기를 제외한 모의 검증 결과입니다. 뚝섬 현장에서 센 실제 잔여 대수와의 오차는 별도 검증이 필요합니다.</small>
+  </div>
+  <p class="case-role"><b>내 역할</b> 팀장 · 데이터 대안 검토와 앱 연동 / 팀 프로젝트 종료 후 개인 개발</p>
+  <div class="case-body">
+    <section>
+      <h3>하루 입차 합계로는 오후 세 시의 빈자리를 알 수 없었습니다</h3>
+      <p>3시간 뒤에 몇 자리가 남을지 알려면 언제 차가 들어오고 나갔는지를 알아야 합니다. 그런데 팀이 확보한 뚝섬 과거 자료에는 하루 동안 들어온 차의 합계만 있었습니다. 현재 주차 현황을 앱에 띄우는 일과, 과거의 시간대별 변화를 학습하는 일은 별개의 문제였습니다.</p>
+    </section>
+    <section>
+      <h3>주말에 함께 붐비는 주차장을 찾았습니다</h3>
+      <p>시간대별 기록을 제공하는 서울시설공단 주차장들의 일별 입차량을 뚝섬과 비교했습니다. 남산예장은 상관계수가 0.3~0.4였고, 도봉산역과 개화산역은 평일 출퇴근 수요가 강했습니다. 잠실역은 뚝섬처럼 주말에 이용량이 늘었고 일별 상관계수가 0.8 이상이어서 대체 자료로 선택했습니다.</p>
+      <figure class="case-figure"><img src="/assets/case-study/flow-weekly-pattern.webp" width="1041" height="476" loading="lazy" alt="3~10월 요일별 평균 입차량을 정규화해 비교한 그래프. 두 곳 모두 평일보다 주말에 높고, 잠실역은 토요일에 특히 높다."><figcaption>팀 발표 자료 · 3~10월 요일별 평균 입차 패턴. 토요일에 잠실역 쪽이 더 가파르게 올라 두 장소의 차이도 보입니다.</figcaption></figure>
+    </section>
+    <section>
+      <h3>실제 현황과 예측 모델을 어떻게 확인했는지 나눠 봤습니다</h3>
+      <p>iOS 앱에서는 FastAPI로 현재 잔여 대수를 받아 주차장별로 비교할 수 있게 했습니다. 팀은 관리자 웹에서도 주차장 검색, 지도 조회, 공지 관리를 구현했습니다.</p>
+      <p>예측 실험에서는 수용량을 1,000대로 가정하고 누적 입차와 출차의 차이로 시간대별 잔여 대수를 구성했습니다. 최근 1~2시간의 입차량과 직전 잔여 대수를 릿지 회귀에 넣고, 매달 1~22일로 학습한 뒤 23일부터 말일까지 검증했습니다.</p>
+      <table class="case-table"><caption>동절기 제외 · 팀 발표 최종 검증 결과</caption><thead><tr><th scope="col">검증 구간</th><th scope="col">평균 절대 오차</th><th scope="col">결정계수 R²</th></tr></thead><tbody><tr><th scope="row">평일</th><td>39.60대</td><td>0.8662</td></tr><tr><th scope="row">주말</th><td>39.46대</td><td>0.8624</td></tr></tbody></table>
+      <p>두 지역의 하루 이용 패턴이 비슷해도 같은 시각에 빈자리까지 같다고 볼 수는 없습니다. 이 수치는 팀이 구성한 모의 잔여 대수에서 모델이 보인 오차입니다.</p>
+    </section>
+    <section class="case-ongoing">
+      <h3>팀 프로젝트 이후 · 개인 개발 중</h3>
+      <p>팀 발표를 마친 뒤에도 뚝섬 주차장 프로젝트를 혼자 이어서 개발하고 있습니다. 주차 현황 앱과 모델 평가 수치는 팀 발표 시점의 결과입니다.</p>
+    </section>
+  </div>
+  <div class="p-links"><a href="https://github.com/who0oami/Thejoeun_PlayGround/tree/main/archive/team-practice/ttukseom">팀 프로젝트 코드 ↗</a></div>
+</article><section class="p-section"><h2>Additional work</h2><p>학생 안전 관리 앱 — Flutter, Firebase, FastAPI / Dog AI Platform — 이미지 처리 및 3D 모델 생성</p></section></main><footer class="p-footer"><span>© 2026 Jihyeon Yoo</span><a href="https://github.com/who0oami">GitHub ↗</a><a href="/blog.html">기술 블로그 ↗</a></footer></body></html>

@@ -5,7 +5,7 @@ The homepage uses CSS device frames in `../project-previews.css`, linked to each
 - `gongnong-player.webp`: optimized from the public Gongnong service's `https://ksl-tube-frontend.vercel.app/assets/feature-player-DPIC17b0.png` (1,539 × 769 source). This is the service's published player visual.
 - Cup & Go reuses `../cup-go-v62/menu.jpg`, the verified V6.2 Expo web mobile capture already used by the project's checkout video.
 - Outreach reuses `../portfolio/beauty-partner-research.webp`; its surrounding workflow is labeled as a reconstruction of the business process.
-- Flow is a CSS mockup based on the archived SwiftUI `ParkingStatusView` in `Thejoeun_PlayGround/archive/team-practice/ttukseom/swift/hangangpark/hangangpark/View/`. It is explicitly labeled as a mockup. Counts use `—` instead of historical or invented live data.
+- Flow uses the team's iOS parking status screen from slide 27 of its April presentation. The historical counts belong to the captured demo. The weekday-pattern chart on the detail page is from slide 11.
 
 All four previews are named links. Decorative screen contents are hidden from assistive technology, while captions distinguish screenshots from reconstructed views. Images load lazily, and hover motion respects reduced-motion preferences.
 
