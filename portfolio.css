@@ -14,3 +14,32 @@
 
 /* editorial stories v10 */
 .reader-content,.journey-article{max-width:700px}.reader-content h1,.journey-article h1{margin-bottom:26px}.story-section{margin:26px 0 14px}.story-section h2{font-size:clamp(19px,2.6vw,23px);line-height:1.45;margin:0 0 12px;letter-spacing:-.035em}.story-section p,.reader-content>p,.journey-article>p{font-size:15px;line-height:1.85;margin:0 0 12px}.story-photo{margin:18px 0 24px}.story-photo img{display:block;width:100%;max-height:360px;object-fit:contain;object-position:center;border-radius:5px;background:#f5f6f8}.story-photo figcaption{font-size:12px;line-height:1.5;color:var(--muted);text-align:center;margin-top:7px}.story-photo-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0 22px;align-items:start}.story-photo-pair .story-photo{margin:0}.story-photo-pair img{height:240px;object-fit:contain;object-position:top}.story-photo-small{max-width:340px;margin:18px auto 24px}.story-photo-small img{max-height:300px}.reader-content .eyebrow{font-size:11px}@media(max-width:480px){.story-photo-pair{gap:8px}.story-photo-pair img{height:160px}.story-photo-pair figcaption{font-size:11px}.story-photo img{max-height:280px}.story-photo-small{max-width:230px}}
+
+/* Keep the journey overview short enough to browse on the way to the projects. */
+#journey .journey-stories {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+#journey .journey-story-link img { aspect-ratio: 3 / 2; }
+#journey .journey-story-link h3 { font-size: 18px; }
+@media (min-width: 601px) and (max-width: 900px) {
+  #journey .journey-stories { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  #journey .journey-stories { grid-template-columns: 1fr; gap: 18px; }
+  #journey .journey-story-link {
+    display: grid;
+    grid-template-columns: minmax(75px, 27%) minmax(0, 1fr);
+    column-gap: 14px;
+    align-items: start;
+  }
+  #journey .journey-story-link img {
+    grid-column: 1;
+    grid-row: 1 / span 4;
+    aspect-ratio: 1;
+  }
+  #journey .journey-story-link > :not(img) { grid-column: 2; }
+  #journey .journey-category { margin: 0 0 3px; }
+  #journey .journey-story-link h3 { font-size: 16px; margin: 0 0 3px; }
+  #journey .journey-story-link p { font-size: 13px; line-height: 1.55; margin: 0 0 4px; }
+}
