@@ -15,10 +15,9 @@ A loopback-only recording proxy selected the demo API and allowed framing;
 application source and production security headers were not changed.
 Closed details content is excluded from capture to match its visible state.
 
-WebM is remuxed VP9. MP4 is H.264/yuv420p at 12 fps with faststart.
+WebM is remuxed VP9. The default MP4 uses H.264 Constrained Baseline, limited-range yuv420p, 12 fps, a five-second maximum keyframe interval and faststart.
 `roles-poster.jpg` is an actual frame at 00:55. Both video files passed complete
 software decoding with FFmpeg, and authentication, status, tamper, and audit
-frames were visually checked. The Codex in-app browser closed its media tab
-on playback, so in-app playback could not be verified in this environment.
+frames were visually checked. The homepage card and project case study each include a native player.
 
 `menu.jpg` and `checkout.mp4` retain the earlier customer-only capture.

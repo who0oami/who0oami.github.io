@@ -38,7 +38,7 @@
     // Keep each article's ID and classes so its charts, labels and video styles still work.
     const source = doc.getElementById(id);
     if (!source?.matches('.p-case')) throw Error('project');
-    const article = source.cloneNode(true);
+    const article = document.importNode(source, true);
     article.classList.add('project-reading');
     article.querySelectorAll('script').forEach(node => node.remove());
     const title = article.querySelector('h2');
@@ -122,6 +122,7 @@
     content.replaceChildren(heading(`${noun}를 불러오는 중`));
     content.setAttribute('aria-busy', 'true');
     if (!dialog.open) {
+      document.querySelectorAll('.cup-home-film video').forEach(video => video.pause());
       origin = trigger;
       dialog.showModal();
       document.documentElement.classList.add('reader-open');
