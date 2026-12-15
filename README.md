@@ -1,14 +1,18 @@
 # Who Am I?
 
-Jihyeon's engineering blog about AI, 3D avatars, backend systems, and deployment.
+Jihyeon's portfolio and engineering blog about AI, 3D avatars, backend systems, and deployment.
 
-## Local preview
+**[Visit the live portfolio](https://who0oami.github.io/)**
+
+## Local development
+
+From the repository root, start the preview server:
 
 ~~~bash
-python3 -m http.server 4173
+python3 -m http.server 4173 --bind 127.0.0.1
 ~~~
 
-Open http://localhost:4173.
+On the same computer, open `http://localhost:4173`.
 
 ## Publishing
 
