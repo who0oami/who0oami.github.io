@@ -7,7 +7,7 @@
   if (!dialog || typeof dialog.showModal !== 'function') return;
 
   const stories = ['art', 'business', 'development', 'ai'];
-  const projects = ['gongnong', 'cup', 'outreach', 'flow'];
+  const projects = ['gongnong', 'cup', 'outreach', 'flow', 'companion'];
   let origin;
   let request = 0;
   let controller;
@@ -117,7 +117,7 @@
     const isProject = selection.kind === 'project';
     const noun = isProject ? '프로젝트' : '이야기';
     content.classList.toggle('reader-project', isProject);
-    label.textContent = `${isProject ? 'PROJECT' : 'MY JOURNEY'} ${String(selection.index + 1).padStart(2, '0')} / 04`;
+    label.textContent = `${isProject ? 'PROJECT' : 'MY JOURNEY'} ${String(selection.index + 1).padStart(2, '0')} / ${String(selection.ids.length).padStart(2, '0')}`;
     close.setAttribute('aria-label', `${noun} 설명 닫기`);
     content.replaceChildren(heading(`${noun}를 불러오는 중`));
     content.setAttribute('aria-busy', 'true');
