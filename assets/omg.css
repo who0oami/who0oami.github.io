@@ -16,7 +16,7 @@
 #omg .og-map .og-server{display:block;background:#90400f;color:white;padding:12px;border-radius:10px}
 #omg .og-mid{padding:9px 0}
 #omg .og-video{margin:24px 0}
-#omg .og-video iframe{width:100%;aspect-ratio:16/9;display:block;border:0;border-radius:12px;background:#171717}
+#omg .og-video video{width:100%;height:auto;aspect-ratio:16/9;display:block;border:0;border-radius:12px;background:#171717;object-fit:contain}
 #omg .og-video a{color:#984111;text-decoration:underline;text-underline-offset:4px}
 @media(max-width:720px){#omg .og-split{grid-template-columns:1fr}#omg .og-split figure{max-width:340px;margin:auto}#omg .og-phones figcaption{font-size:11px}}
 
