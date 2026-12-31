@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="카페 메뉴를 담고 모의 결제부터 매장 접수, 취소와 환불까지 체험해 보세요. 실제 결제는 이루어지지 않습니다.">
+  <title>Cup &amp; Go · 카페 주문 체험</title>
+  <link rel="icon" href="./assets/cup.svg">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="wordmark" href="./" aria-label="컵앤고 메뉴 주문">cup&amp;go.</a>
+    <nav aria-label="주요 메뉴">
+      <button data-act="menu" aria-current="page">메뉴 주문</button>
+      <button data-act="history">주문 내역</button>
+      <button data-act="store">매장 체험</button>
+    </nav>
+    <span class="location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg>컵앤고 강남점 <small>체험용</small></span>
+  </div>
+</header>
+<main class="wrap">
+  <div id="shop">
+    <section aria-label="메뉴">
+      <div class="hero">
+        <div class="heroText">
+          <h1>Good Coffee,<br>Better Day<span>.</span></h1>
+          <button data-act="item" data-id="latte">바닐라 빈 라떼 보기 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+        </div>
+      </div>
+      <div class="filters">
+        <div id="categories" role="group" aria-label="메뉴 종류"></div>
+        <button class="round" id="find" data-act="search" aria-label="메뉴 검색" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg></button>
+      </div>
+      <div id="search" hidden><input id="query" type="search" placeholder="메뉴 이름 검색" aria-label="메뉴 이름 검색" autocomplete="off"><button data-act="search">닫기</button></div>
+      <div id="products"><noscript>주문 체험에는 자바스크립트가 필요합니다.</noscript></div>
+    </section>
+    <div id="dock"><aside id="cart" aria-label="장바구니"></aside></div>
+    <div id="floating"></div>
+  </div>
+  <section id="orders" hidden></section>
+  <footer>
+    <span>주문 체험용 매장으로 실제 주문이나 결제가 이루어지지 않습니다.<br>최근 30건의 주문은 이 탭에서만 유지됩니다.</span>
+    <div><a href="/projects.html#cup" target="_blank" rel="noopener">프로젝트 소개</a><button data-act="reset">체험 초기화</button></div>
+  </footer>
+</main>
+<dialog id="modal" aria-labelledby="dialogTitle"></dialog>
+<dialog id="sheet" aria-label="장바구니 및 모의 결제"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
