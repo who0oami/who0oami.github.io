@@ -7,7 +7,7 @@
   if (!dialog || typeof dialog.showModal !== 'function') return;
 
   const stories = ['art', 'business', 'development', 'ai'];
-  const projects = ['gongnong', 'cup', 'outreach', 'flow', 'companion'];
+  const projects = ['gongnong', 'cup', 'outreach', 'omg', 'companion'];
   let origin;
   let request = 0;
   let controller;
@@ -61,7 +61,7 @@
       h1.after(lead);
     }
     // Keep authored figures in reading order and reuse a preview only where one is missing.
-    if (id !== 'cup' && preview && !article.querySelector('.case-figure')) {
+    if (id !== 'cup' && id !== 'omg' && preview && !article.querySelector('.case-figure')) {
       const figure = preview.querySelector('figure').cloneNode(true);
       figure.classList.add('project-reading-visual');
       figure.querySelector('figcaption > span:last-child')?.remove();
