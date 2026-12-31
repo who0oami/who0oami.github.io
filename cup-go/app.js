@@ -1,4 +1,4 @@
-import {menu,byId,methods,states,next,reasons,empty,quantity,summary,restore,filterMenu,settle,advance} from './checkout.js';
+import {menu,byId,methods,states,next,reasons,empty,quantity,summary,restore,filterMenu,settle,advance} from './checkout.js?v=b5e64db';
 
 const $=q=>document.querySelector(q);
 const cart=$('#cart'), modal=$('#modal'), sheet=$('#sheet'), small=matchMedia('(max-width: 900px)');
