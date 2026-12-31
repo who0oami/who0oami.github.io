@@ -20,10 +20,10 @@
 #omg .og-video a{color:#984111;text-decoration:underline;text-underline-offset:4px}
 @media(max-width:720px){#omg .og-split{grid-template-columns:1fr}#omg .og-split figure{max-width:340px;margin:auto}#omg .og-phones figcaption{font-size:11px}}
 
-#omg .og-compare{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);align-items:end;gap:12px;margin:20px 0 10px}
+#omg .og-compare{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end;gap:12px;margin:20px 0 10px}
 #omg .og-compare img,#omg .og-compare video{width:100%;display:block;border-radius:14px;object-fit:contain;background:#fff6ed}
 #omg .og-compare video{aspect-ratio:1}
-#omg .og-compare img{aspect-ratio:1/1.6;height:auto;object-fit:contain}
+#omg .og-compare img{aspect-ratio:1;height:auto;object-fit:contain}
 #omg .og-view{display:block;width:100%;height:clamp(320px,50vw,480px);border:0;border-radius:14px;background:#fff6ed}
 #omg .og-files{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 22px}
 #omg .og-files a{font-size:14px;color:#843607;background:#fff2e7;padding:10px 14px;border-radius:10px;text-decoration:none}
