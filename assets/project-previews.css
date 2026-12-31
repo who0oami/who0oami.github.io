@@ -1,11 +1,11 @@
 /* Homepage previews use real project assets; reconstructed views are labeled in captions. */
-#work .story-project {
+:is(#work,#business) .story-project {
   grid-template-columns: minmax(0, .9fr) minmax(0, 1.25fr);
   gap: 36px;
   align-items: center;
   padding: 32px 0;
 }
-#work .story-index { display: block; min-width: 0; }
+:is(#work,#business) .story-index { display: block; min-width: 0; }
 .project-meta { display: flex; align-items: baseline; gap: 12px; margin-bottom: 14px; }
 .project-meta > span { color: #8a97a8; font-size: 24px; font-weight: 650; letter-spacing: -.05em; }
 .project-meta p { margin: 0; font-size: 11px; }
@@ -84,7 +84,7 @@
 .flow-action { margin-top: 10px; padding: 7px 3px; border-radius: 5px; background: #2961d4; color: white; text-align: center; font-size: 8px; font-weight: 600; }
 .flow-hint { display: block; margin-top: 5px; text-align: center; color: #657d99; font-size: 6px; }
 @media (max-width: 700px) {
-  #work .story-project { grid-template-columns: minmax(0, 1fr); gap: 22px; padding: 26px 0; }
+  :is(#work,#business) .story-project { grid-template-columns: minmax(0, 1fr); gap: 22px; padding: 26px 0; }
   .preview-stage { height: 330px; padding: 28px; }
   .device-laptop, .device-workspace { max-width: 350px; }
   .project-meta { margin-bottom: 10px; }
