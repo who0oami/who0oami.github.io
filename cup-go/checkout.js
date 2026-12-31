@@ -124,11 +124,23 @@ function snapshot(items, menuById) {
 }
 
 
+// 손님이 줄여 부르거나 띄어쓰기 없이 입력하는 이름도 찾습니다.
+const aliases = {
+  espresso: '커피 에소 에쏘',
+  latte: '커피 바라 바닐라라떼',
+  americano: '커피 아아 아메',
+  matcha: '녹차 말차라떼',
+  lemonade: '레몬에이드 에이드 탄산',
+  croissant: '빵 크로와상 크로아상',
+  cookie: '빵 초코쿠키',
+};
+const compact = text => text.toLowerCase().replace(/\s+/g, '');
 export function filterMenu(items, category, search) {
-  const query = search.trim().toLowerCase();
+  const query = compact(search);
   return items.filter(item =>
     (category === 'all' || item.category === category) &&
-    `${item.name} ${item.englishName}`.toLowerCase().includes(query));
+    [item.name, item.englishName, ...(aliases[item.id] || '').split(' ')]
+      .some(word => compact(word).includes(query)));
 }
 
 export function empty() { return {cart:[],orders:[],pending:null}; }
