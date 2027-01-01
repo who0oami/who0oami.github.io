@@ -40,7 +40,7 @@
     <dl class="project-facts">
       <div><dt>문제</dt><dd>결제가 중간에 끊기면 고객은 주문이 들어갔는지, 다시 눌러도 되는지 판단하기 어렵습니다.</dd></div>
       <div><dt>구현</dt><dd>장바구니는 계정별로 기기에 저장하고, 서버는 같은 결제 요청을 한 번만 접수하도록 만들었습니다.</dd></div>
-      <div><dt>확인</dt><dd>웹 체험판의 결제 로직으로 모의 주문 100건을 다시 요청했습니다. 100건 모두 주문이 한 건씩만 남고 결제 번호도 유지됐습니다.</dd></div>
+      <div><dt>확인</dt><dd>웹 체험판 자동 테스트에서 모의 주문 100건을 재시도해도 중복 접수는 0건이었습니다.</dd></div>
     </dl>
     <div class="story-bottom"><small>React Native · TypeScript · Node.js · SQLite</small><div><a href="/cup-go/"><strong>모의 주문 체험</strong></a><a href="/posts/react-native-sqlite-local-cart-day02.html">개발 기록 ↗</a><a href="/projects.html#cup">자세히 →</a></div></div></div>
 </article>
@@ -58,7 +58,7 @@
     <dl class="project-facts">
       <div><dt>문제</dt><dd>복지 담당자가 먼저 확인하면 보호자가 나중에 확인해도 알림이 닫히지 않았습니다.</dd></div>
       <div><dt>맡은 일</dt><dd>Flutter 음성 대화와 Firestore 저장 기능을 맡았습니다. 해커톤 이후 두 확인 경로의 완료 조건을 통합하고, 동시 요청으로 기록이 사라지는 문제에 트랜잭션을 적용했습니다.</dd></div>
-      <div><dt>검증</dt><dd>확인 순서, 최초 완료 시각, 미완료 집계와 동시 요청을 다룬 테스트 11개가 통과했습니다.</dd></div>
+      <div><dt>검증</dt><dd>확인 순서와 재확인, 미완료 집계, 동시 요청을 검증한 테스트 11개가 모두 통과했습니다.</dd></div>
     </dl>
     <div class="story-bottom"><small>Flutter · FastAPI · Firestore</small><div><a href="/projects.html#companion">오류 재현과 수정 과정 →</a></div></div>
   </div>
