@@ -43,3 +43,31 @@
   #journey .journey-story-link h3 { font-size: 16px; margin: 0 0 3px; }
   #journey .journey-story-link p { font-size: 13px; line-height: 1.55; margin: 0 0 4px; }
 }
+
+/* Project diagrams */
+.techmap{container-type:inline-size;margin:24px 0;color:var(--ink);font-size:14px;line-height:1.55;word-break:keep-all}
+.techmap summary{cursor:pointer;font-weight:700;padding:12px 0;border-block:1px solid var(--line)}
+.techmap summary:hover{color:var(--blue)}
+.techmap .tm-label{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;margin:18px 0 8px;font-weight:700}
+.techmap .tm-key{color:var(--blue);font-size:12px}
+.tm-row{display:flex;align-items:stretch;gap:6px;margin:8px 0}
+.tm-node{display:grid;align-content:center;flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;padding:12px 6px;text-align:center;background:white;font-weight:650;overflow-wrap:anywhere}
+.tm-node span{font-size:12px;color:var(--muted);font-weight:400}
+.tm-node.tm-own{border-color:#9eb6ef;background:#eff4ff;color:var(--blue)}
+.tm-arrow{align-self:center;color:var(--muted);font-size:17px}
+.tm-fork{display:grid;grid-template-columns:repeat(var(--count),1fr);gap:10px;padding-top:16px;position:relative}
+.tm-fork:before{content:"";position:absolute;top:5px;left:calc((50% + 5px) / var(--count) - 5px);right:calc((50% + 5px) / var(--count) - 5px);border-top:1px solid #98a6bc}
+.tm-fork .tm-node{position:relative}
+.tm-fork .tm-node:before{content:"";position:absolute;bottom:100%;left:50%;height:13px;border-left:1px solid #98a6bc}
+.tm-root{position:relative;background:var(--soft);border-radius:8px;padding:9px;text-align:center;font-weight:650;margin-top:12px}
+.tm-root:after{content:"";position:absolute;top:100%;left:50%;height:6px;border-left:1px solid #98a6bc}
+.tm-db .tm-node{font:600 12px/1.7 monospace;text-align:left;align-content:start;padding:10px}
+.tm-db .tm-node span{font:12px/1.7 monospace}
+.tm-db .tm-node span:first-child{border-top:1px solid var(--line);margin-top:5px;padding-top:5px}
+@container(max-width:580px){
+.tm-row{flex-direction:column;gap:3px}.tm-arrow{transform:rotate(90deg);line-height:1}
+.tm-fork{display:flex;flex-direction:column;margin-left:12px;border-left:1px solid #98a6bc;padding:10px 0 0 14px}
+.tm-fork:before,.tm-root:after{display:none}
+.tm-fork .tm-node:before{bottom:50%;left:-16px;width:15px;height:0;border-top:1px solid #98a6bc}
+.tm-node{padding:8px}.tm-db .tm-node{text-align:center}
+}
