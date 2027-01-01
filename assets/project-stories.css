@@ -49,6 +49,25 @@
 }
 .case-story .case-role { margin: 14px 0 24px; font-size: 13px; line-height: 1.65; }
 .case-role b { color: var(--ink); margin-right: 8px; }
+/* Keep each responsibility aligned with its area when the text wraps. */
+.case-story .case-role {
+  display: grid;
+  grid-template-columns: 4.25em minmax(0, 1fr);
+  gap: 10px;
+}
+.role-list {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 3px 1em;
+  margin: 0;
+  color: var(--muted);
+}
+.role-list dt { color: inherit; font-weight: 600; }
+.role-list dd { margin: 0; overflow-wrap: anywhere; }
+@media (max-width: 540px) {
+  .case-story .case-role { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .role-list { gap: 5px .75em; }
+}
 .case-body { max-width: 700px; }
 .case-body > section { border-top: 1px solid var(--line); padding: 20px 0 12px; }
 .case-body :is(h2,h3) {
