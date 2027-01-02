@@ -10,16 +10,16 @@
   <div class="case-role"><b>내 역할</b>
     <dl class="role-list">
       <dt>서비스 기획</dt><dd>고령 농인을 주요 사용자로 정하고 서비스 이용 흐름 재설계, 온보딩에서 기본·쉬운 화면을 선택하는 방식 제안</dd>
-      <dt>언어 모델</dt><dd>mT5 학습·평가, 로컬 Qwen의 출력 검증과 문장별 재생성 구현</dd>
+      <dt>모델 실험</dt><dd>mT5 미세 조정·저장 후 재평가, Ollama 기반 Qwen 변환·검증 기능 구현</dd>
       <dt>수어 매칭</dt><dd>조사와 부정 표현을 정리하고 단어·문장별 수어 영상 매칭 검증</dd>
       <dt>손동작 보정</dt><dd>수어 1,500단어의 손 프레임 약 21.6만 개로 KNN 보정 구현, BiGRU와 비교</dd>
       <dt>아바타 제작</dt><dd>자음 18종의 관절 좌표 보정부터 Blender 렌더링과 프레임 검증까지 자동화</dd>
       <dt>영상 합성</dt><dd>중복 인코딩 제거, 인접 구간 묶기, FFmpeg 실행 횟수와 메모리 사용량 절감</dd>
-      <dt>서비스 배포</dt><dd>Vercel·Render 배포, Gemini 음성 전사와 S3 저장·재생 연결</dd>
+      <dt>서비스 배포</dt><dd>Vercel·Render 배포, 자막 조회 실패 시 Gemini 음성 전사 구현, S3 저장·재생 연동</dd>
     </dl>
   </div>
   <details class="techmap"><summary>수어 영상 합성과 손동작 보정 보기</summary>
-    <div class="tm-label">영상 변환과 재생<span class="tm-key">파란색 · 내가 구현하거나 개선한 부분</span></div>
+    <div class="tm-label">배포 버전 · 영상 변환과 재생<span class="tm-key">파란색 · 내가 구현하거나 개선한 부분</span></div>
     <div class="tm-row"><div class="tm-node tm-own">자막 수집<span>실패 시 Gemini 음성 전사</span></div><div class="tm-arrow">→</div><div class="tm-node">수어 어휘 변환<span>Gemini</span></div><div class="tm-arrow">→</div><div class="tm-node tm-own">클립 매칭<span>영상이 없는 단어만 자막 표시</span></div></div>
     <div class="tm-row"><div class="tm-node tm-own">FFmpeg 합성<span>구간 묶기·중복 인코딩 제거</span></div><div class="tm-arrow">→</div><div class="tm-node tm-own">S3 결과 저장<span>재생용 서명 URL 발급</span></div><div class="tm-arrow">→</div><div class="tm-node">플레이어<span>원본과 동시 재생</span></div></div>
     <div class="tm-label">로컬 언어 모델 실험<span class="tm-key">Qwen</span></div>
@@ -38,10 +38,11 @@
       <p>저는 가입 과정에서 사용자가 자신에게 편한 첫 화면을 직접 고를 수 있도록 제안했습니다.  ‘기본 화면’에서는 최근 변환 기록과 내 그룹을 한눈에 볼 수 있습니다. ‘쉬운 화면’에는 ‘최근 시청 영상’, ‘저장한 영상’, ‘설정하기’를 큰 버튼으로 배치했습니다. 가입할 때 고른 화면은 마이페이지에서 언제든 바꿀 수 있습니다.</p>
     <div class="work-shots compare"><figure class="shot"><a href="/assets/work/easy.png" target="_blank" rel="noopener"><img src="/assets/work/easy.png" width="1160" height="937" loading="lazy" alt="쉬운 화면 · 큰 버튼으로 바로 이동"></a><figcaption>쉬운 화면 · 큰 버튼으로 바로 이동</figcaption></figure><figure class="shot"><a href="/assets/work/standard.png" target="_blank" rel="noopener"><img src="/assets/work/standard.png" width="1160" height="880" loading="lazy" alt="기본 화면 · 최근 기록과 그룹 관리"></a><figcaption>기본 화면 · 최근 기록과 그룹 관리</figcaption></figure></div><p>제안이 실제 서비스에 반영되도록 가입 단계와 두 화면의 기능을 요구사항 문서에 정리했습니다. 팀원이 화면 디자인과 React 구현을 맡았습니다.</p><div class="p-links"><a href="https://github.com/who0oami/Gongnong/blob/main/docs/gongnong-talk.pdf">팀 발표 자료 발췌본 · PDF 9쪽 ↗</a></div></section>
     <section>
-      <h3>문장을 바꿀 때 숫자와 부정 표현을 지켰습니다</h3>
+      <h3>로컬 모델 실험에서 수어 어휘로 바꾼 문장의 의미를 검증했습니다</h3>
       <p>팀은 자막을 문장별로 나누고, 한국어를 수어 동작을 가리키는 단어 목록(Gloss)으로 바꾼 뒤 보유한 아바타 영상과 연결했습니다. 이때 문장에서 ‘안’이나 숫자 하나만 빠져도 동작은 재생되지만 뜻이 달라집니다.</p>
-      <p>저는 mT5를 학습시킨 뒤 저장한 모델을 다시 불러와 새 문장으로 평가했습니다. 빈 결과가 나오는 경우가 있어 Ollama로 Qwen도 실행해 봤습니다. 두 모델은 실험용으로 두고, 배포할 때는 Gemini를 기본으로 선택했습니다.</p>
-      <p>Qwen이 만든 단어 목록을 원문과 대조했습니다. 방향이나 숫자, 부정 표현이 달라진 문장만 한 번 더 생성하고, 재검사에도 실패하면 영상 변환을 중단했습니다.</p>
+      <p>배포 버전에서는 Gemini가 한국어 문장을 수어 어휘로 변환합니다. 저는 외부 API 호출 비용을 줄일 수 있을지 알아보기 위해 mT5와 Qwen을 로컬에서 각각 실험했습니다.</p>
+      <p>mT5는 한국어 문장과 수어 어휘 목록을 짝지어 추가 학습시켰습니다. 저장한 모델을 다시 불러와 예측 어휘와 정답을 F1 점수로 비교하고, 결과가 비어 있거나 특수 토큰이 섞이면 평가를 중단하도록 코드를 작성했습니다.</p>
+      <p>Qwen은 Ollama로 실행하고, 한국어 문장을 수어 어휘 목록으로 바꾸는 기능을 구현했습니다. 원문과 대조해 방향·숫자·부정 표현이 달라진 문장만 한 번 더 생성하고, 재검사에도 실패하면 영상 변환을 중단하도록 했습니다.</p>
       <p>검사를 통과한 문장은 S3에 저장한 수어 클립과 연결했습니다. 조사 때문에 영상을 놓치지 않도록 매칭 규칙을 고쳤고, 수어 클립을 찾지 못한 단어만 자막으로 표시했습니다. 출력 검증과 자막 처리 관련 단위·회귀 테스트 <strong>54개를 통과했습니다.</strong></p>
     </section>
     <section>
@@ -60,7 +61,7 @@
     </section>
     <section>
       <h3>배포한 서버에서 자막을 못 읽거나 결과가 사라질 때</h3>
-      <p>Render에서 영상 자막을 가져오지 못할 때는 Gemini가 공개 영상의 음성을 받아쓰도록 연결했습니다. 전사한 문장들의 시작과 끝을 실제 영상 길이에 맞춘 뒤 기존 변환 과정으로 보냈습니다.</p>
+      <p>Render에서 YouTube 자막 조회가 차단되면 영상 변환도 멈췄습니다. 저는 이때 Gemini로 공개 영상의 음성을 전사하는 기능을 구현했습니다. 전사한 문장별 시작·종료 시간을 실제 영상 길이에 맞추고, 그 결과를 기존 수어 변환 단계로 넘겨 자막 없이도 처리를 이어갈 수 있게 했습니다.</p>
       <p>재배포 뒤에는 완료된 영상이 서버에서 사라져 재생할 수 없었습니다. 완성된 MP4를 S3에 저장하고 재생 요청마다 서명된 URL을 발급하도록 바꿨습니다. Vercel에서 변환 화면을 새로고침할 때 발생하던 404 오류도 고치고, 링크 입력부터 최종 영상 재생까지 확인했습니다.</p>
     </section>
   </div>
