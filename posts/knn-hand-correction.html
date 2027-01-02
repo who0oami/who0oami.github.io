@@ -9,7 +9,7 @@
 </head>
 <body class="article-page article-avatar">
   <div class="reading-progress" aria-hidden="true"></div>
-  <header class="site-header"><a class="brand brand-wordmark" href="/"><b>W</b><span>WHO AM I?<small>@who0oami</small></span></a><nav><a href="/">Work</a><a href="/#writing">Notes</a><a href="/about.html">About</a></nav><a class="header-link" href="https://github.com/who0oami">GitHub ↗</a></header>
+  <header class="site-header"><a class="brand brand-wordmark" href="/"><b>W</b><span>WHO AM I?<small>@who0oami</small></span></a><nav><a href="/">Work</a><a href="/blog.html">Notes</a><a href="/about.html">About</a></nav><a class="header-link" href="https://github.com/who0oami">GitHub ↗</a></header>
   <main class="article-shell">
     <header class="article-head"><span class="tag avatar">AI / 3D AVATAR</span><h1>KNN을 붙였는데 손 모양이 더 나빠졌다</h1><p class="lead">수어 Avatar의 손가락이 자꾸 뒤집혔다. 기준 자세를 찾아 주면 나아질 줄 알았는데, 첫 KNN 결과는 오히려 더 안 좋았다.</p><time datetime="2026-10-08">2026.10.08 · 유지현 · 9 min read</time></header>
     <article class="article">
@@ -24,13 +24,13 @@
       <figure class="article-figure"><img src="/assets/case-study/blogstyle-knn-before-after.jpg" alt="아바타 리타게팅에서 발생한 손가락 왜곡 원인과 KNN 보정 전후 비교"><figcaption>새 발표자료에 정리한 손 모양 보정 결과입니다. 리타게팅 뒤 틀어진 손가락을 확인하고, 같은 동작에 KNN을 적용한 전후 모습을 비교했습니다.</figcaption></figure>
       <h2>단순 KNN은 오히려 나빠졌다</h2>
       <p>그런데 첫 결과는 예상과 반대였다. 가까운 자세를 그대로 섞으니 모양은 얼핏 자연스러워도 원본 손가락 방향과 멀어졌다. 자음 18개를 같은 조건으로 재보니 Baseline 오차는 27.98°, 단순 KNN은 29.13°였다. 숫자로도 더 나빠진 게 확인됐다.</p>
-      <p>최종 보정은 KNN 후보와 관측 자세의 방향 일치도를 다시 비교했다. KNN이 원본 관측보다 나쁜 관절은 교체하지 않고, 허용 가능한 회전량 안에서만 반영했다. 그 결과 평균 오차가 20.69°로 낮아졌고 18개 클립 모두에서 Baseline과 단순 KNN보다 개선됐다.</p>
+      <p>관절마다 관측한 손가락 방향을 기준으로 기존 자세와 KNN 후보의 오차를 계산했다. 관측값이 없거나 후보의 오차가 기존보다 <strong>2° 넘게</strong> 커지면 기존 자세를 기준으로 삼았다. 예를 들어 기존 오차가 10°라면 오차가 12°인 후보는 남기고, 13°인 후보는 제외한다. 이어 관절이 갑자기 돌아가지 않도록 프레임 사이의 회전량을 제한했다. 그 결과 평균 오차가 20.69°로 낮아졌고 18개 클립 모두에서 Baseline과 단순 KNN보다 개선됐다.</p>
       <div class="result-box result-four"><div><strong>27.98°</strong><span>baseline error</span></div><div><strong>29.13°</strong><span>plain KNN</span></div><div class="result-best"><strong>20.69°</strong><span>verified correction</span></div><div><strong>18 / 18</strong><span>clips improved</span></div></div>
       <div class="code-window"><div class="code-window__bar"><i></i><i></i><i></i><span>experiments/consonants_knn_jihyeon_v1/process_clip.py · excerpt</span></div><pre><code>q = poses[n].copy()
 target = targets[n][frame]
 baseline_q = original[frame][n].to_quaternion().normalized()
 
-<span class="code-comment"># KNN이 검증된 관측 자세에서 더 멀어지면 baseline을 유지한다.</span>
+<span class="code-comment"># 관측값이 없거나 후보의 오차가 기존보다 2° 넘게 커지면 기존 자세를 쓴다.</span>
 <span class="code-key">if</span> target is None or angle(q, target) &gt; angle(baseline_q, target) + 2.0:
     q = baseline_q
     rejected_knn += 1</code></pre></div>
@@ -38,14 +38,14 @@ baseline_q = original[frame][n].to_quaternion().normalized()
       <p>서비스가 보유한 약 3,000개 Asset에는 자음 손 모양 일부가 없었다. 자음 18종을 WORD3002~WORD3019로 정의하고 총 1,454프레임을 처리했다.</p>
       <div class="result-box"><div><strong>1,500</strong><span>reference signs</span></div><div><strong>216K</strong><span>hand frames</span></div><div><strong>18</strong><span>new assets</span></div></div>
       <p>보정된 3D 좌표를 F10·F20 VRM Avatar의 뼈대에 리타게팅하고 Blender에서 렌더링했다. Baseline, KNN, 손가락 방향 보정 결과를 같은 구간으로 출력해 손 모양과 프레임 안정성을 확인했다.</p>
-      <figure class="article-figure"><img src="/assets/case-study/blogstyle-knn-process.jpg" alt="손 랜드마크를 관절 각도로 변환해 기준 데이터와 비교하고 보정하는 KNN 처리 과정"><figcaption>21개 손 좌표를 관절 각도로 바꿔 기준 데이터와 비교한 과정입니다. 가까운 자세를 그대로 쓰지 않고, 방향 오차가 줄어드는 후보만 반영했습니다.</figcaption></figure>
+      <figure class="article-figure"><img src="/assets/case-study/blogstyle-knn-process.jpg" alt="손 랜드마크를 관절 각도로 변환해 기준 데이터와 비교하고 보정하는 KNN 처리 과정"><figcaption>21개 손 좌표를 관절 각도로 바꿔 기준 데이터와 비교한 과정입니다. 방향 오차가 기존보다 2° 넘게 커진 후보는 제외했습니다.</figcaption></figure>
       <h2>반복 작업을 One-shot으로</h2>
       <p>하나의 Asset을 만들 때마다 추출, 보정, 리타게팅, Blender 실행, 결과 확인을 수동으로 반복하면 설정 차이가 생겼다. 입력 목록과 프로파일을 기준으로 전체 과정을 실행하고 결과 JSON을 남기는 스크립트를 만들었다.</p>
       <p>완성 영상뿐 아니라 다시 수정할 수 있는 Blender 파일과 중간 키포인트를 분리해 저장하고, 프레임 수가 유지됐는지도 별도로 검증했다.</p>
       <h2>숫자만 보고 끝내면 안 됐다</h2>
       <p>3D 좌표의 오차가 작아도 렌더링한 손가락 방향은 눈에 바로 걸렸다. 그래서 평균 오차를 확인한 뒤 같은 구간을 Blender로 다시 렌더링해 손 모양이 실제로 유지되는지 봤다. 이번 작업에서는 KNN 자체보다 잘못된 후보를 걸러내는 기준이 더 중요했다.</p>
-      <p class="article-source">실험 데이터 · 자음 18개, 1,454프레임 · <code>experiments/consonants_knn_jihyeon_v1/summary.json</code></p>
-    </article><a class="back-link" href="/">← Back to all notes</a>
+      <p class="article-source">실험 데이터 · 자음 18개, 1,454프레임 · <a href="https://github.com/who0oami/Gongnong/blob/main/experiments/consonants_knn_jihyeon_v1/process_clip.py#L218">관절별 비교 코드 ↗</a> · <a href="https://github.com/who0oami/Gongnong/blob/main/experiments/consonants_knn_jihyeon_v1/summary.json">실험 결과 ↗</a></p>
+    </article><a class="back-link" href="/blog.html">← Back to all notes</a>
   </main>
   <footer class="site-footer"><div class="shell"><a class="brand brand-wordmark" href="/"><b>W</b><span>WHO AM I?<small>@who0oami</small></span></a><p>직접 만들고 고친 과정을 기록합니다.</p><div><span>© 2026</span><a href="https://github.com/who0oami">GitHub ↗</a></div></div></footer>
 </body></html>
