@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flow · 잠실역 주차 예측 다시보기</title>
+<style>
+:root{--ink:#132a47;--blue:#175ce5;--teal:#008678;--muted:#576d86;--line:#dfe8f2;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans CJK KR","Malgun Gothic",sans-serif;color:var(--ink);background:#f2f6fc;font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}
+body{margin:0;letter-spacing:-.025em;word-break:keep-all}
+main,footer,header{width:min(960px,94%);margin:auto}
+header,.row,.bar,.day,.legend,aside,footer,nav,.brand,.details{display:flex;align-items:center}
+header,.row,.bar,footer{justify-content:space-between}
+header{padding:23px 4px}
+.brand{font:bold 25px/1 Arial;letter-spacing:-1px;gap:10px}
+.brand svg{width:34px}
+.brand span{font:500 14px -apple-system,BlinkMacSystemFont,"Noto Sans CJK KR",sans-serif;letter-spacing:-.04em;border-left:1px solid #c7d6e5;padding-left:15px;margin-left:4px;color:#4b617d}
+.meta{font-size:13px;font-weight:600;color:#346070;display:flex;align-items:center;gap:7px}
+.meta:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--teal)}
+main{background:white;padding:30px 38px 23px;border-radius:26px;box-shadow:0 5px 34px rgba(43,74,120,.06);border:1px solid #e1eaf5}
+h1,h2,p{margin:0}
+h1{font-size:27px;letter-spacing:-.047em;line-height:1.35}
+.sub{font-size:14px;color:var(--muted);margin-top:7px}
+.day{padding:3px;gap:1px;border-radius:13px;border:1px solid #d1deec}
+button,select{border:0;font:inherit;color:inherit;background:none;cursor:pointer;letter-spacing:inherit}
+button:disabled{color:#bdd0de;cursor:default}
+.day button{display:grid;place-items:center;border-radius:9px;width:37px;height:36px}
+.day svg{width:17px;stroke:currentColor;stroke-width:2;fill:none}
+.day select{font-size:15px;font-weight:600;min-height:36px;padding:0 4px}
+button:not(:disabled):hover{background:#e1eafa}
+:focus-visible{outline:3px solid #5992ff;outline-offset:3px}
+.period{margin:24px 0 27px;display:grid;grid-template-columns:repeat(8,1fr);padding:5px;gap:4px;background:#f0f4f9;border-radius:14px}
+.period button{font-size:14px;font-weight:600;color:#516684;border-radius:10px;padding:10px 0}
+.period button[aria-pressed=true]{background:var(--blue);color:white;box-shadow:0 3px 6px #155de42e}
+.summary{display:grid;grid-template-columns:1fr 1fr .8fr;gap:0;padding:3px 0}
+.summary>div{padding-left:12%}
+.summary>div:first-child{padding-left:2px}
+.summary>div+div{border-left:1px solid var(--line)}
+.label{font-weight:500;color:var(--muted);font-size:14px}
+.value{margin-top:8px;line-height:1.14;font-weight:700;font-size:clamp(31px,4vw,43px);letter-spacing:-.045em}
+.value small{font-size:17px;letter-spacing:0;margin-left:4px;font-weight:500}
+.blue{color:var(--blue)}.green{color:var(--teal)}
+aside{gap:10px;font-size:14px;line-height:1.55;border-radius:11px;background:#f2f7ff;padding:12px 15px;margin-top:20px;color:#2d5378}
+aside svg{width:17px;flex-shrink:0}
+.bar{margin-top:26px}
+h2{font-size:18px;letter-spacing:-.04em}
+.legend{gap:15px;font-size:13px;color:#465d78}
+.legend span{display:flex;align-items:center;gap:7px}
+.legend span:before{content:"";border-top:3px solid var(--blue);width:20px}
+.legend span+span:before{border-top:3px dashed var(--teal)}
+#chart{height:241px;width:100%;display:block;margin:7px 0 16px;touch-action:pan-y}
+#chart text{font:500 12px Arial,sans-serif;fill:#5d728b}
+#chart text.selected{fill:#144bcd;font-weight:700}
+.hint{color:var(--muted);font-size:13px;line-height:1.75;padding:15px 0 0;border-top:1px solid var(--line)}
+.hint b{color:#324f71}
+details{margin-top:10px;color:#485f78;font-size:13px;line-height:1.75}
+summary{font-weight:600;cursor:pointer;display:list-item;width:fit-content;color:#224e83}
+details p{margin-top:6px}
+footer{color:#58708d;padding:17px 6px 26px;font-size:12px;gap:15px;flex-wrap:wrap}
+nav{gap:16px}
+a{color:#355578;text-underline-offset:3px}
+a:hover{color:var(--blue)}
+@media(max-width:720px){
+main{padding:22px}h1{font-size:22px}.row{align-items:flex-start;flex-direction:column;gap:16px}.day{width:100%;justify-content:space-between}.day select{text-align:center;flex:1}.period{margin:12px 0 21px;grid-template-columns:repeat(4,1fr)}.summary>div{padding-left:11%}.legend{font-size:12px;gap:11px}.label{font-size:13px}.value{font-size:32px}.value small{font-size:14px}.bar{margin-top:22px}h2{font-size:16px}header{padding:17px 3px}footer{font-size:12px}#chart{height:224px}.meta{font-size:12px}
+}
+@media(max-width:510px){
+main{padding:19px 15px;border-radius:20px}h1{font-size:21px}.sub{font-size:13px}.brand{font-size:22px;gap:6px}.brand svg{width:30px}.brand span{padding-left:9px;font-size:12px}.summary{grid-template-columns:1fr 1fr .73fr}.summary>div{padding-left:9%}.label{font-size:12px;line-height:1.45}.value{font-size:28px}.value small{font-size:13px;margin-left:2px}.period button{font-size:13px;padding:9px 0}.legend span:before{width:15px}.legend span{gap:4px}.bar{gap:8px;flex-wrap:wrap}#chart{height:210px;margin-top:5px;margin-bottom:10px}#chart text{font-size:11px}.hint,details{font-size:12px}aside{padding:10px;font-size:13px;gap:7px}footer{gap:10px}nav{gap:13px}
+}
+@media(max-width:385px){.label{font-size:11px}.summary>div{padding-left:5%}h2{font-size:15px}.meta{font-size:11px}.legend{font-size:11px}.value{font-size:26px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><svg aria-hidden="true" viewBox="0 0 36 36"><rect width="36" height="36" rx="11" fill="#175ce5"/><g fill="none" stroke-linecap="round" stroke-width="3.1"><path stroke="white" d="M7 18C13 18 12 9 18 12S23 18 29 10"/><path stroke="#65ecdb" d="M7 26C13 26 12 17 18 20S23 26 29 18"/></g></svg>Flow<span>주차 예측</span></div><div class="meta">과거 기록 다시보기</div></header>
+<main>
+<div class="row">
+<div><h1>잠실역 주차 예측</h1><p class="sub">오전 10시 기준 · 한국 시간 · 가상 주차장 1,000면</p></div>
+<div class="day">
+<button id="prev" aria-label="전날"><svg viewBox="0 0 20 20"><path d="M13 4L7 10L13 16"/></svg></button>
+<select id="day" aria-label="시연 날짜"></select>
+<button id="next" aria-label="다음 날"><svg viewBox="0 0 20 20"><path d="M7 4L13 10L7 16"/></svg></button>
+</div></div>
+<div class="period" id="hours" role="group" aria-label="오전 10시부터 예측할 시간"></div>
+<div aria-live="polite" aria-atomic="true">
+<div class="summary">
+<div><p class="label"><span class="target"></span> 예측값</p><p class="value blue"><span id="pred"></span><small>면</small></p></div>
+<div><p class="label"><span class="target"></span> 계산값</p><p class="value green"><span id="calc"></span><small>면</small></p></div>
+<div><p class="label">절대 오차</p><p class="value"><span id="err"></span><small>면</small></p></div>
+</div>
+<aside><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="8"/><path d="M10 9v5M10 5.5v1.8"/></svg><span id="desc"></span></aside>
+</div>
+<div class="bar"><h2>시간별 빈자리 수</h2><div class="legend"><span>모델 예측</span><span>입출차로 계산</span></div></div>
+<svg id="chart" role="img" aria-label="시간별 빈자리 수 비교"></svg>
+<p class="hint"><b>이 시연은 실시간 주차 안내가 아닙니다.</b> 잠실역 공영주차장의 과거 입출차 대수를 1,000면 규모의 가상 주차장에 적용했습니다. 계산값은 이 조건에서 구한 빈자리 수이며, 잠실역이나 뚝섬의 실제 빈자리 수와 다릅니다.</p>
+<details><summary>예측과 계산 방법</summary>
+<p><b>계산값</b>　매일 자정에 주차된 차량이 없다고 가정합니다. 한 시간 동안 들어온 대수를 더하고 나간 대수를 빼서 주차 대수를 0~1,000대 안으로 제한한 뒤, 전체 1,000면에서 뺍니다. 오전 10시 값에는 오전 9시 59분까지의 기록을 반영했습니다.</p>
+<p><b>예측값</b>　2025년 6월부터 2026년 5월까지의 기록으로 예측 시간별 릿지 회귀 모델 8개를 학습했습니다. 최근 빈자리 변화와 입차 대수, 예측 시각과 주말 여부를 활용합니다. 같은 날 오전 10시를 기준으로 1~8시간 뒤를 각각 예측했습니다.</p>
+<p><b>절대 오차</b>　같은 시각의 예측값과 계산값이 몇 면 차이 나는지 나타냅니다. 2026년 6월의 날짜 30개와 예측 시간 8개를 조합한 결과 240건을 담았습니다.</p></details>
+<noscript>시연을 보려면 브라우저의 자바스크립트를 켜 주세요.</noscript>
+</main>
+<footer><span>자료 제공 · 서울시설공단 공영주차장 시간별 주차현황</span><nav><a href="/projects.html#flow">Flow 프로젝트 보기 ↗</a><a href="https://www.data.go.kr/data/15090908/fileData.do" target="_blank" rel="noopener noreferrer">공공데이터 원본 ↗</a><a href="https://github.com/who0oami/Thejoeun_PlayGround/tree/main/archive/team-practice/ttukseom" target="_blank" rel="noopener noreferrer">GitHub 코드 ↗</a></nav></footer>
+<script type="application/json" id="data">[[839,[776,739,723,721,725,729,735,747],[802,769,759,744,749,763,771,787]],[834,[771,735,721,720,724,728,734,746],[788,745,724,717,720,732,747,783]],[974,[903,827,777,760,759,759,758,760],[952,881,837,786,736,718,730,757]],[829,[763,730,718,719,722,727,733,745],[799,746,734,732,733,740,749,767]],[852,[785,745,727,725,728,732,736,747],[815,778,780,765,762,774,771,813]],[982,[940,880,822,780,755,745,746,754],[948,874,808,727,734,741,726,747]],[990,[948,886,826,782,757,746,747,755],[973,943,898,873,818,801,805,816]],[850,[781,742,726,724,727,731,736,746],[824,790,785,780,778,777,787,787]],[828,[766,732,720,719,722,727,733,746],[802,768,765,750,755,755,762,778]],[841,[775,738,723,722,725,729,735,746],[810,770,741,740,748,730,755,770]],[844,[778,740,725,723,726,730,736,747],[798,755,728,712,712,724,730,748]],[860,[791,748,729,727,730,734,738,748],[827,780,768,766,767,773,796,820]],[966,[925,869,816,775,751,742,744,753],[936,844,752,730,738,753,746,736]],[991,[949,887,827,782,756,747,747,755],[968,847,776,753,762,753,745,753]],[830,[759,725,715,718,723,727,732,743],[800,764,736,731,727,727,732,749]],[844,[774,736,722,722,726,730,735,745],[813,783,757,757,750,750,763,779]],[846,[774,736,722,723,727,730,735,745],[820,787,756,746,755,747,758,771]],[840,[777,740,724,722,725,729,735,747],[801,760,743,736,745,753,753,775]],[872,[805,758,735,730,733,736,740,749],[838,799,785,766,762,762,793,805]],[967,[930,874,819,776,751,742,744,754],[941,859,790,738,709,709,709,710]],[964,[922,869,816,775,750,741,742,752],[943,796,710,712,723,721,729,729]],[844,[773,735,721,722,726,730,735,745],[807,769,751,745,745,745,756,770]],[831,[762,728,717,719,723,727,732,744],[789,778,766,764,775,769,780,798]],[840,[773,736,722,721,725,729,735,746],[800,769,747,744,733,730,752,776]],[851,[788,748,729,725,728,732,738,748],[807,753,750,729,719,725,744,769]],[846,[776,738,723,722,727,730,735,746],[807,779,760,736,730,757,754,773]],[971,[930,874,818,776,752,743,745,753],[944,820,746,707,705,722,706,706]],[976,[932,874,819,777,753,743,744,753],[958,905,854,820,765,728,705,718]],[831,[763,729,717,718,723,727,733,744],[793,760,739,731,721,736,745,762]],[836,[771,735,721,720,724,728,734,746],[788,754,735,716,728,727,746,762]]]</script>
+<script>
+'use strict';
+const rows=JSON.parse(document.getElementById('data').textContent);
+const el=id=>document.getElementById(id);
+const sel=el('day'),chart=el('chart');
+let hour=1;
+for(let d=1;d<=30;d++)sel.add(new Option('2026년 6월 '+d+'일 ('+'월화수목금토일'[(d-1)%7]+')',String(d)));
+sel.value='27';
+for(let h=1;h<=8;h++){
+ const b=document.createElement('button');
+ b.textContent=h+'시간 후'; b.onclick=()=>{hour=h;render()};el('hours').append(b);
+}
+function jump(delta){sel.value=String(Math.min(30,Math.max(1,Number(sel.value)+delta)));render()}
+el('prev').onclick=()=>jump(-1);el('next').onclick=()=>jump(1);sel.onchange=render;
+function render(){
+ const day=Number(sel.value),[start,p,c]=rows[day-1],model=p[hour-1],count=c[hour-1],err=Math.abs(model-count);
+ el('prev').disabled=day===1;el('next').disabled=day===30;
+ Array.from(el('hours').children).forEach((b,i)=>b.setAttribute('aria-pressed',String(i+1===hour)));
+ document.querySelectorAll('.target').forEach(x=>x.textContent=(hour+10)+':00');
+ el('pred').textContent=model;el('calc').textContent=count;el('err').textContent=err;
+ el('desc').textContent='오전 10시 빈자리는 '+start+'면입니다. '+hour+'시간 후 예측값은 계산값과 '+(err?err+'면 차이가 납니다.':'일치합니다.');
+ const W=chart.clientWidth,H=chart.clientHeight,step=(W-55)/8;
+ const x=i=>38+i*step,y=v=>14+(1000-v)*(H-48)/300;
+ let s='';
+ for(const v of [1000,900,800,700]){
+  s+='<path d="M38 '+y(v)+'H'+(W-14)+'" stroke="#e5edf6"/><text x="29" y="'+(y(v)+4)+'" text-anchor="end">'+(v===1000?'1,000':v)+'</text>';
+ }
+ s+='<rect x="'+(x(hour)-12)+'" y="6" width="24" height="'+(H-32)+'" rx="10" fill="#175ce5" opacity=".065"/><path d="M'+x(hour)+' 10V'+(H-28)+'" stroke="#82aaf9" stroke-dasharray="3 3"/>';
+ for(const [a,col,dash] of [[p,'#175ce5',''],[c,'#008678','7 5']]){
+  const pts=[start,...a];
+  s+='<polyline fill="none" stroke="'+col+'" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="'+dash+'" points="'+pts.map((v,i)=>x(i)+','+y(v)).join(' ')+'"/>';
+  pts.forEach((v,i)=>{const on=i===hour;
+   s+='<circle cx="'+x(i)+'" cy="'+y(v)+'" r="'+(on?6:3.25)+'" fill="'+(on?col:'white')+'" stroke="'+(on?'white':col)+'" stroke-width="2"/>';
+  });
+ }
+ for(let i=0;i<=8;i++)s+='<text class="'+(i===hour?'selected':'')+'" x="'+x(i)+'" y="'+(H-6)+'" text-anchor="middle">'+(i+10)+(W<530?'시':':00')+'</text>';
+ chart.innerHTML=s;
+ chart.setAttribute('aria-label',day+'일 오전 10시 빈자리 '+start+'면. '+p.map((v,i)=>(11+i)+'시 예측 '+v+'면, 계산 '+c[i]+'면').join('. '));
+ chart.onclick=e=>{const h=Math.round((e.clientX-chart.getBoundingClientRect().left-38)/step);if(h>0&&h<=8){hour=h;render()}};
+ chart.style.cursor='pointer';
+}
+window.addEventListener('resize',render);render();
+</script>
+</body>
+</html>
