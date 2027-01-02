@@ -9,7 +9,7 @@
   </div>
   <div class="case-role"><b>내 역할</b>
     <dl class="role-list">
-      <dt>서비스 기획</dt><dd>복지관 인터뷰를 바탕으로 첫 화면 선택 방식 제안, 가입 절차와 화면별 요구사항 작성</dd>
+      <dt>서비스 기획</dt><dd>고령 농인을 주요 사용자로 정하고 서비스 이용 흐름 재설계, 온보딩에서 기본·쉬운 화면을 선택하는 방식 제안</dd>
       <dt>언어 모델</dt><dd>mT5 학습·평가, 로컬 Qwen의 출력 검증과 문장별 재생성 구현</dd>
       <dt>수어 매칭</dt><dd>조사와 부정 표현을 정리하고 단어·문장별 수어 영상 매칭 검증</dd>
       <dt>손동작 보정</dt><dd>수어 1,500단어의 손 프레임 약 21.6만 개로 KNN 보정 구현, BiGRU와 비교</dd>
@@ -34,9 +34,9 @@
     <section>
       <h3>첫 화면을 두 가지로 나눈 이유</h3>
       <p>팀 설문에서 응답자의 73%가 자막만으로는 표정과 맥락을 이해하기 어렵다고 답했습니다. 인터뷰에서는 수어 통역이 없어 보고 싶던 영상을 포기한 경험도 들을 수 있었습니다.</p>
-      <p>복지관 담당자분과 통화하면서 그곳을 이용하는 어르신 중에 글보다 수어가 편한 분이 많다고 들었습니다. 저는 첫 화면의 글을 줄이고 메뉴를 단순하게 구성한 버전도 함께 제공하자고 제안했습니다.</p>
-      <p>이 의견을 바탕으로 사용자가 화면을 선택할 수 있게 했습니다. ‘기본 화면’에서는 최근 변환 기록과 내 그룹을 한눈에 볼 수 있습니다. ‘쉬운 화면’에는 ‘최근 시청 영상’, ‘저장한 영상’, ‘설정하기’를 큰 버튼으로 배치했습니다. 가입할 때 고른 화면은 마이페이지에서 언제든 바꿀 수 있습니다.</p>
-    <div class="work-shots compare"><figure class="shot"><a href="/assets/work/easy.png" target="_blank" rel="noopener"><img src="/assets/work/easy.png" width="1160" height="937" loading="lazy" alt="쉬운 화면 · 큰 버튼으로 바로 이동"></a><figcaption>쉬운 화면 · 큰 버튼으로 바로 이동</figcaption></figure><figure class="shot"><a href="/assets/work/standard.png" target="_blank" rel="noopener"><img src="/assets/work/standard.png" width="1160" height="880" loading="lazy" alt="기본 화면 · 최근 기록과 그룹 관리"></a><figcaption>기본 화면 · 최근 기록과 그룹 관리</figcaption></figure></div><p>저는 두 화면의 요구사항을 PRD에 정리했고 팀원이 React로 구현했습니다.</p><div class="p-links"><a href="https://github.com/who0oami/Gongnong/blob/main/docs/gongnong-talk.pdf">팀 발표 자료 발췌본 · PDF 9쪽 ↗</a></div></section>
+      <p>기획 단계에서 제가 직접 복지관 담당자에게 전화해 어떤 분들이 수어를 많이 사용하는지 여쭤봤습니다. 복지관을 이용하는 어르신 중 글보다 수어가 편한 분이 많다는 답을 들었습니다. 팀장으로서 고령의 농인을 주요 사용자로 정하고, 가입부터 원하는 영상을 찾아 재생하기까지 서비스 전반의 이용 흐름을 다시 설계했습니다.</p>
+      <p>저는 가입 과정에서 사용자가 자신에게 편한 첫 화면을 직접 고를 수 있도록 제안했습니다.  ‘기본 화면’에서는 최근 변환 기록과 내 그룹을 한눈에 볼 수 있습니다. ‘쉬운 화면’에는 ‘최근 시청 영상’, ‘저장한 영상’, ‘설정하기’를 큰 버튼으로 배치했습니다. 가입할 때 고른 화면은 마이페이지에서 언제든 바꿀 수 있습니다.</p>
+    <div class="work-shots compare"><figure class="shot"><a href="/assets/work/easy.png" target="_blank" rel="noopener"><img src="/assets/work/easy.png" width="1160" height="937" loading="lazy" alt="쉬운 화면 · 큰 버튼으로 바로 이동"></a><figcaption>쉬운 화면 · 큰 버튼으로 바로 이동</figcaption></figure><figure class="shot"><a href="/assets/work/standard.png" target="_blank" rel="noopener"><img src="/assets/work/standard.png" width="1160" height="880" loading="lazy" alt="기본 화면 · 최근 기록과 그룹 관리"></a><figcaption>기본 화면 · 최근 기록과 그룹 관리</figcaption></figure></div><p>제안이 실제 서비스에 반영되도록 가입 단계와 두 화면의 기능을 요구사항 문서에 정리했습니다. 팀원이 화면 디자인과 React 구현을 맡았습니다.</p><div class="p-links"><a href="https://github.com/who0oami/Gongnong/blob/main/docs/gongnong-talk.pdf">팀 발표 자료 발췌본 · PDF 9쪽 ↗</a></div></section>
     <section>
       <h3>문장을 바꿀 때 숫자와 부정 표현을 지켰습니다</h3>
       <p>팀은 자막을 문장별로 나누고, 한국어를 수어 동작을 가리키는 단어 목록(Gloss)으로 바꾼 뒤 보유한 아바타 영상과 연결했습니다. 이때 문장에서 ‘안’이나 숫자 하나만 빠져도 동작은 재생되지만 뜻이 달라집니다.</p>
